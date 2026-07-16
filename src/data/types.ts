@@ -11,6 +11,8 @@ export interface Project {
     | "Full-Stack"
     | "Backend"
     | "Mobile"
+    | "DevOps"
+    | "Desktop"
     | "CLI"
     | "Game"
     | "API"
