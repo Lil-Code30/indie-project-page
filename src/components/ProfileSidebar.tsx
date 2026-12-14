@@ -1,12 +1,7 @@
 import React from "react";
 import {
-  Github,
-  Linkedin,
-  Twitter,
-  Mail,
-  Globe,
+  Code,
   Sparkles,
-  ArrowRight,
   X,
   Star,
   GitCommit,
@@ -15,9 +10,6 @@ import {
   Building,
   Loader2,
   RefreshCw,
-  Instagram,
-  Youtube,
-  Twitch,
 } from "lucide-react";
 import { useGitHubData } from "../hooks/useGitHubData";
 
@@ -28,57 +20,6 @@ interface ProfileSidebarProps {
 const ProfileSidebar: React.FC<ProfileSidebarProps> = ({ onClose }) => {
   const { githubStats, languages, isLoading, error, refreshData } =
     useGitHubData();
-
-  const socialLinks = [
-    {
-      name: "Instagram",
-      url: "https://www.instagram.com/dereal.ismael/",
-      icon: Instagram,
-      description: "Follow my journey",
-      color: "text-pink-600",
-      hoverColor: "hover:bg-pink-50",
-    },
-    {
-      name: "LinkedIn",
-      url: "https://www.linkedin.com/in/loko-ismael/",
-      icon: Linkedin,
-      description: "Professional network",
-      color: "text-blue-600",
-      hoverColor: "hover:bg-blue-50",
-    },
-    {
-      name: "YouTube",
-      url: "https://www.youtube.com/@licode30",
-      icon: Youtube,
-      description: "Watch my content",
-      color: "text-red-600",
-      hoverColor: "hover:bg-red-50",
-    },
-    {
-      name: "Twitter",
-      url: "https://x.com/dereal_ismael",
-      icon: Twitter,
-      description: "Follow updates",
-      color: "text-gray-800",
-      hoverColor: "hover:bg-gray-50",
-    },
-    {
-      name: "Twitch",
-      url: "https://www.twitch.tv/dereal_ismael",
-      icon: Twitch,
-      description: "Watch live streams",
-      color: "text-purple-600",
-      hoverColor: "hover:bg-purple-50",
-    },
-    {
-      name: "GitHub",
-      url: "https://github.com/Lil-Code30",
-      icon: Github,
-      description: "View my code",
-      color: "text-gray-800",
-      hoverColor: "hover:bg-gray-50",
-    },
-  ];
 
   return (
     <div className="sidebar h-screen sticky top-0 p-4 sm:p-6 w-full sm:w-80 lg:w-80 overflow-y-auto">
@@ -120,7 +61,7 @@ const ProfileSidebar: React.FC<ProfileSidebarProps> = ({ onClose }) => {
       <div className="mb-6 sm:mb-8 p-3 sm:p-4 bg-orange-50 rounded-lg border border-orange-200">
         <div className="flex items-center justify-between mb-3 sm:mb-4">
           <h3 className="text-base sm:text-lg font-semibold flex items-center gap-2 text-gray-800">
-            <Github
+            <Code
               size={16}
               className="sm:w-[18px] sm:h-[18px] text-orange-600"
             />
@@ -241,48 +182,6 @@ const ProfileSidebar: React.FC<ProfileSidebarProps> = ({ onClose }) => {
             ))}
           </div>
         )}
-      </div>
-
-      {/* Social Links */}
-      <div className="mb-6 sm:mb-8">
-        <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center gap-2">
-          <Globe
-            size={16}
-            className="sm:w-[18px] sm:h-[18px] text-orange-600"
-          />
-          Socials
-        </h3>
-        <div className="space-y-2 sm:space-y-3">
-          {socialLinks.map((link, index) => {
-            const IconComponent = link.icon;
-            return (
-              <a
-                key={index}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg ${link.hoverColor} transition-colors duration-200 group`}
-              >
-                <IconComponent
-                  size={18}
-                  className={`${link.color} sm:w-5 sm:h-5`}
-                />
-                <div className="flex-1">
-                  <div className="font-medium text-sm sm:text-base text-gray-800 group-hover:text-gray-900">
-                    {link.name}
-                  </div>
-                  <div className="text-xs text-gray-500 hidden sm:block">
-                    {link.description}
-                  </div>
-                </div>
-                <ArrowRight
-                  size={14}
-                  className="text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity sm:w-4 sm:h-4"
-                />
-              </a>
-            );
-          })}
-        </div>
       </div>
 
       {/* Quote */}
